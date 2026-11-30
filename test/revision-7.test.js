@@ -73,12 +73,14 @@ function withSymlink(fn) {
 test('query string no rompe /health', async () => {
   const res = await fetch(url('/health?x=1'));
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { ok: true });
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.ok(Number.isInteger(body.uptime));
 });
 
-test('el cuerpo es exactamente {"ok":true}', async () => {
+test('el cuerpo es {"ok":true,"uptime":<entero>}', async () => {
   const res = await fetch(url('/health'));
-  assert.equal(await res.text(), '{"ok":true}');
+  assert.match(await res.text(), /^\{"ok":true,"uptime":\d+\}$/);
 });
 
 test('POST /health no responde 200', async () => {
