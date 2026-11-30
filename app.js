@@ -6,7 +6,8 @@ export { readVersion };
 export function createServer({ version = readVersion() } = {}) {
   // Rutas del servidor: cada una regresa [status, cuerpo JSON]
   const routes = {
-    'GET /health': () => [200, { ok: true }],
+    // Vivo desde cuándo: segundos enteros desde que arrancó el proceso (igual que /uptime)
+    'GET /health': () => [200, { ok: true, uptime: Math.floor(process.uptime()) }],
     'GET /version': () => [200, { version }],
     // Segundos enteros desde que arrancó el proceso
     'GET /uptime': () => [200, { seconds: Math.floor(process.uptime()) }],

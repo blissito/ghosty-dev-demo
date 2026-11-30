@@ -13,11 +13,15 @@ before(async () => {
 
 after(() => new Promise((resolve) => server.close(resolve)));
 
-test('GET /health responde 200 con {"ok":true}', async () => {
+test('GET /health responde 200 con {ok:true, uptime} entero mayor o igual a 0', async () => {
   const res = await fetch(`${base}/health`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /application\/json/);
-  assert.deepEqual(await res.json(), { ok: true });
+  const body = await res.json();
+  assert.deepEqual(Object.keys(body).sort(), ['ok', 'uptime']);
+  assert.equal(body.ok, true);
+  assert.ok(Number.isInteger(body.uptime));
+  assert.ok(body.uptime >= 0);
 });
 
 test('una ruta desconocida responde 404', async () => {
