@@ -1,6 +1,6 @@
 # ghosty-dev-demo
 
-Repo de prueba para [ghosty-dev](https://github.com/blissito/ghosty-dev): un servidor HTTP mínimo en Node, sin
+Repo de prueba para [ghosty-dev](https://github.com/blissito/ghosty-dev): un servidor HTTP mínimo en Node que responde `GET /login/status`, sin
 dependencias.
 
 ## Requisitos
@@ -37,6 +37,13 @@ $ curl localhost:3000/version
 
 Las dos aceptan `HEAD` y la barra final (`/health/`). Cualquier otra ruta responde 404, y una URL mal formada
 responde 400.
+
+`GET /login/status` dice si la petición trae sesión, es decir, la cookie `session` con algún valor:
+
+```sh
+$ curl localhost:3000/login/status
+{"loggedIn":false}
+```
 
 ## Tests
 
