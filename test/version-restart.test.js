@@ -31,7 +31,7 @@ function stop(proc) {
 test('al cambiar version en package.json y reiniciar, GET /version devuelve el valor nuevo', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'version-restart-'));
   try {
-    for (const file of ['app.js', 'server.mjs', 'version.mjs', 'package.json']) {
+    for (const file of ['app.js', 'login.js', 'server.mjs', 'version.mjs', 'package.json']) {
       copyFileSync(new URL(`../${file}`, import.meta.url), join(dir, file));
     }
     const pkgPath = join(dir, 'package.json');

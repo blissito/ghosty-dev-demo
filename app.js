@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { readVersion } from './version.mjs';
+import { loginStatus } from './login.js';
 
 export { readVersion };
 
@@ -22,6 +23,8 @@ export function createServer({ version = readVersion() } = {}) {
       url.searchParams.has('msg')
         ? [200, { echo: url.searchParams.get('msg') }]
         : [400, { error: 'falta msg' }],
+    // Dice si la petición trae sesión (cookie session); la lógica está en login.js
+    'GET /login/status': (url, req) => loginStatus(req),
   };
 
   return http.createServer((req, res) => {
@@ -41,7 +44,7 @@ export function createServer({ version = readVersion() } = {}) {
     const key = `${method} ${path}`;
     const handler = path !== null && Object.hasOwn(routes, key) && routes[key];
     const [status, body] =
-      path === null ? [400, { error: 'bad request' }] : handler ? handler(url) : [404, { error: 'not found' }];
+      path === null ? [400, { error: 'bad request' }] : handler ? handler(url, req) : [404, { error: 'not found' }];
     res.writeHead(status, { 'content-type': 'application/json' });
     res.end(JSON.stringify(body));
   });
